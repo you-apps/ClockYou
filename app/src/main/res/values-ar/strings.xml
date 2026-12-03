@@ -465,4 +465,5 @@
     <string name="center">منتصف</string>
     <string name="language">اللغة</string>
     <string name="none">لا شيء</string>
+    <string name="flip_action">تقليب الجهاز</string>
 </resources>
