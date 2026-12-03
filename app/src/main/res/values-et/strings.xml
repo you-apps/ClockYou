@@ -380,4 +380,6 @@
     <string name="alarm_time_label">Äratus: %1$s</string>
     <string name="center">Keskel</string>
     <string name="language">keel</string>
+    <string name="none">Puudub</string>
+    <string name="flip_action">Pööra seade teistpidi</string>
 </resources>

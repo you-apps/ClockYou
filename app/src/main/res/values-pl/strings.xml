@@ -42,7 +42,7 @@
     <string name="timer_finished">Zakończono odliczanie</string>
     <string name="delete">Usuń</string>
     <string name="duration_seconds">Czas trwania: %1$s</string>
-    <string name="hours">Godziny</string>
+    <string name="hours">Godzina</string>
     <string name="timer_service">Usługa timera</string>
     <string name="alphabetic">Alfabetycznie</string>
     <string name="seconds">Sekundy</string>
@@ -53,7 +53,7 @@
     <string name="repeat">Powtórz</string>
     <string name="one_time">Jednorazowy</string>
     <string name="weekends">Weekendy</string>
-    <string name="weekdays">W tygodniu</string>
+    <string name="weekdays">Dni tygodnia</string>
     <string name="amoled">AMOLED</string>
     <string name="catppuccin">Catppuccin</string>
     <plurals name="hour_minute_offset_positive">
@@ -109,9 +109,9 @@
     <string name="design_by">Zaprojektowany przez %1$s</string>
     <string name="vibration_pattern">Wzór wibracji: %s</string>
     <string name="preview">Podgląd</string>
-    <string name="snooze_minutes">Odłóż %d minut</string>
-    <string name="add_minutes">Dodaj %d minut</string>
-    <string name="subtract_minutes">Odejmij %d minut</string>
+    <string name="snooze_minutes">Drzemka %d min</string>
+    <string name="add_minutes">Dodaj %d min</string>
+    <string name="subtract_minutes">Odejmij %d min</string>
     <string name="delete_world_clock">Usuń zegar światowy</string>
     <string name="search_country_timezone">Wyszukaj kraj lub strefę czasową</string>
     <string name="date_text_color">Kolor tekstu daty</string>
@@ -156,17 +156,17 @@
     <string name="open_app_on_click">Otwórz aplikację po kliknięciu</string>
     <string name="timer_picker_style">Styl menu wyboru</string>
     <string name="alarm_picker_style">Styl menu wyboru</string>
-    <string name="number_pad">Klawiatura numeryczna</string>
+    <string name="number_pad">Klawiatura</string>
     <string name="timeout_after">Wyłącz po</string>
     <string name="select_alarm_timeout">Wybierz czas trwania alarmu</string>
     <string name="missed_alarms">Pominięte alarmy</string>
-    <string name="named_alarm_missed">Alarm %1$s o %2$s został pominięty</string>
-    <string name="alarm_missed">Alarm o %1$s został pominięty</string>
+    <string name="named_alarm_missed">Alarm %1$s z %2$s został pominięty</string>
+    <string name="alarm_missed">Alarm z %1$s został pominięty</string>
     <string name="volume_buttons_during_alarm">Przyciski głośności</string>
     <string name="control_volume">Głośność</string>
     <string name="do_nothing">Nic</string>
-    <string name="alarm_starting_now">Alarm włączony.</string>
-    <string name="alarm_starts_in">W %1$s</string>
+    <string name="alarm_starting_now">Alarm dzwoni.</string>
+    <string name="alarm_starts_in">Za %1$s</string>
     <string name="less_than_one_minute">mniej niż 1 minuta</string>
     <string name="plus_button_position">Pozycja przycisku Plus</string>
     <plurals name="alarm_rang_for_minutes">
@@ -178,8 +178,8 @@
     <string name="full_screen_alarm_permission_title">Alarmy pełnoekranowe</string>
     <string name="full_screen_alarm_permission_description">Zezwól na alarmy pełnoekranowe, aby dzwoniące alarmy mogły pojawiać się na ekranie blokady.</string>
     <string name="upcoming_named_alarm">Nadchodzący alarm %1$s</string>
-    <string name="ringing_named_alarm">Alarm %1$s o %2$s dzwoni</string>
-    <string name="ringing_alarm">Alarm o %1$s dzwoni</string>
+    <string name="ringing_named_alarm">Dzwoni alarm %1$s z %2$s</string>
+    <string name="ringing_alarm">Dzwoni alarm z %1$s</string>
     <string name="skip">Pomiń</string>
     <string name="credits">Stworzone przez You-Apps, utrzymywane przez Elektron</string>
     <string name="shadow_unavailable_with_background">Cień niedostępny, gdy wyświetlane jest tło</string>
@@ -203,7 +203,7 @@
     <string name="paused_timer_title">Wstrzymano: %1$s</string>
     <string name="select_custom_color">Wybierz kolor niestandardowy</string>
     <string name="timer_picker_behaviour">Selektor z uruchomionym minutnikiem</string>
-    <string name="picker_keep_open">Pozostaw otwarty</string>
+    <string name="picker_keep_open">Zostaw</string>
     <string name="picker_hide">Ukryj</string>
     <string name="timer_full_screen_alert">Pełnoekranowy alert minutnika</string>
     <string name="timer_use_big_start">Użyj dużego przycisku start</string>
@@ -223,10 +223,10 @@
     <string name="repeats_every">Powtarzaj co</string>
     <string name="always">zawsze</string>
     <string name="repeats_on">Powtarzaj w</string>
-    <string name="monthly_on_day">Co miesiąc, w %1$d dzień miesiąca</string>
-    <string name="monthly_on_weekday">Co miesiąc w %1$s %2$s</string>
-    <string name="yearly_on_day">Co roku w dniu %1$d %2$s</string>
-    <string name="yearly_on_weekday">Co roku w %1$s %2$s %3$s</string>
+    <string name="monthly_on_day">Co miesiąc %1$d dnia</string>
+    <string name="monthly_on_weekday">Co miesiąc: %1$s %2$s</string>
+    <string name="yearly_on_day">Co rok w dniu %1$d %2$s</string>
+    <string name="yearly_on_weekday">Co rok w %1$s %2$s (%3$s)</string>
     <string name="ends">Koniec</string>
     <string name="ends_never">Nigdy</string>
     <string name="ends_on">Dnia</string>
@@ -407,8 +407,8 @@
     <string name="duration">Czas trwania</string>
     <string name="label_color_default">Domyślny</string>
     <string name="snoozed_alarm">Odłożony alarm</string>
-    <string name="snoozed_named_alarm">Odłożono alarm: %1$s</string>
-    <string name="alarm_snoozed_for">Za %1$s (odłożony)</string>
+    <string name="snoozed_named_alarm">Odłożony alarm: %1$s</string>
+    <string name="alarm_snoozed_for">Za %1$s (drzemka)</string>
     <string name="default_vibration_pattern">Domyślny</string>
     <string name="name">Nazwa</string>
     <string name="right">Prawo</string>
@@ -422,4 +422,6 @@
     <string name="alarm_time_label">Alarm: %1$s</string>
     <string name="language">język</string>
     <string name="center">Wyśrodkowany</string>
+    <string name="none">Brak</string>
+    <string name="flip_action">Odwrócenie urządzenia</string>
 </resources>
