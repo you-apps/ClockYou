@@ -464,4 +464,5 @@
     <string name="alarm_time_label">منبه %1$s</string>
     <string name="center">منتصف</string>
     <string name="language">اللغة</string>
+    <string name="none">لا شيء</string>
 </resources>
