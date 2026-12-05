@@ -215,7 +215,7 @@
     <string name="start_date">Startdatum</string>
     <string name="today">Heute</string>
     <string name="repeats_for">Wiederholen für</string>
-    <string name="repeats_every">Wiederholen alle(r)</string>
+    <string name="repeats_every">Wiederholen alle</string>
     <string name="always">Immer</string>
     <string name="repeats_on">Wiederholen am</string>
     <string name="monthly_on_day">Monatlich am %1$d.</string>
@@ -376,4 +376,14 @@
     <string name="right">Rechts</string>
     <string name="center">Mitte</string>
     <string name="left">Links</string>
+    <string name="subtract_seconds">%1$d Sek. abziehen</string>
+    <string name="ringing_snooze_minutes">%1$d Min. schlummern</string>
+    <string name="ringing_add_seconds">%1$d Sek. dazu</string>
+    <string name="ringing_add_minutes">%1$d Min. dazu</string>
+    <string name="none">Ohne</string>
+    <string name="default_analog_widget">Vorgabe</string>
+    <string name="system_analog_widget">Sytemvorgabe</string>
+    <string name="alarm_time_label">%1$s Alarm</string>
+    <string name="language">Sprache</string>
+    <string name="flip_action">Gerät umdrehen</string>
 </resources>
