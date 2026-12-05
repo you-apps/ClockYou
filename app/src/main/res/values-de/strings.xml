@@ -14,7 +14,7 @@
     <string name="edit_alarm">Wecker bearbeiten</string>
     <string name="vibrate">Vibrieren</string>
     <string name="delete_alarm">Wecker löschen</string>
-    <string name="irreversible">Bist du sicher? Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="irreversible">Ganz sicher? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="nothing_here">Hier ist nichts.</string>
     <string name="timer_finished">Timer abgelaufen</string>
     <string name="stop">Stopp</string>
@@ -130,7 +130,7 @@
     <string name="all_done_permission">Nochmal überprüfen!</string>
     <string name="delete_alarms">Wecker löschen</string>
     <string name="export">Wecker exportieren</string>
-    <string name="exportdesc">Wecker in JSON Datei sichern</string>
+    <string name="exportdesc">Wecker in JSON-Datei sichern</string>
     <string name="upcoming_alarm">Bevorstehender Wecker</string>
     <string name="upcoming_alarm_content">Wird um %1$s ausgehen</string>
     <string name="show_text_shadow">Textschatten anzeigen</string>
@@ -177,7 +177,7 @@
     <string name="blue">Blau</string>
     <string name="cancel">Abbrechen</string>
     <string name="general">Allgemein</string>
-    <string name="clock_you_version">Clock You Version</string>
+    <string name="clock_you_version">„Clock You“-Version</string>
     <string name="version_value">%1$s (%2$s)</string>
     <string name="pick_custom_color">Benutzerdefinierte Farbe wählen</string>
     <string name="custom_color">Benutzerdefinierte Farbe</string>
