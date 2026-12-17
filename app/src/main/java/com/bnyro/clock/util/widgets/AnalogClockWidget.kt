@@ -34,7 +34,7 @@ fun Context.loadAnalogClockWidgetSettings(
 
     val dialD = if (face.dial !=0) face.dial else AnalogClockFace.Default.dial
     val hourHandD = if (face.hourHand !=0) face.hourHand else AnalogClockFace.Default.hourHand
-    val minuiteHandD = if (face.minuteHand !=0) face.minuteHand else AnalogClockFace.Default.minutehand
+    val minuiteHandD = if (face.minuteHand !=0) face.minuteHand else AnalogClockFace.Default.minuteHand
     val secondHandD = face.secondHand
 
     val minuteHand = getInt(PREF_CLOCK_MINUTE_HAND +appWidgetId, minuiteHandD).let {if (it != 0) it else minuiteHandD}
