@@ -31,6 +31,11 @@ fun Context.loadAnalogClockWidgetSettings(
     appWidgetId: Int
 ): AnalogClockWidgetOptions = with(widgetPreferences) {
 
+    val clockFaceName = getString(
+        PREF_CLOCK_FACE_NAME + appWidgetId, "Default"
+    ) ?: "Default"
+
+    val face = AnalogClockFace.all.firstOrNull { it.name == clockFaceName } ?: AnalogClockFace.Default
 
     val dialD = if (face.dial !=0) face.dial else AnalogClockFace.Default.dial
     val hourHandD = if (face.hourHand !=0) face.hourHand else AnalogClockFace.Default.hourHand
@@ -47,9 +52,7 @@ fun Context.loadAnalogClockWidgetSettings(
     val dial = getInt(
         PREF_CLOCK_DIAL + appWidgetId, dialD
     ).let { if (it !=0) it else dialD}
-    val clockFaceName = getString(
-        PREF_CLOCK_FACE_NAME + appWidgetId, "Default"
-    ) ?: "Default"
+
 
     return AnalogClockWidgetOptions(
         hourHand = hourHand,
