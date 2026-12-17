@@ -12,6 +12,7 @@ import androidx.core.content.edit
 import androidx.core.graphics.drawable.toBitmap
 import com.bnyro.clock.R
 import com.bnyro.clock.domain.model.AnalogClockWidgetOptions
+import com.bnyro.clock.domain.model.AnalogClockFace
 import com.bnyro.clock.ui.MainActivity
 
 fun Context.saveAnalogClockWidgetSettings(
