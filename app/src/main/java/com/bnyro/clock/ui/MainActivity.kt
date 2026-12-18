@@ -89,8 +89,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val allPermissions = PermissionModel.allPermissions
-        val requiredPermissions = allPermissions.any {
+        val skipPermissionScreen =
+            Preferences.instance.getBoolean(Preferences.dontShowPermissionScreenKey, false)
+        val requiredPermissions = !skipPermissionScreen && PermissionModel.allPermissions.any {
             !it.hasPermission(this)
         }
         val startDestination = if (requiredPermissions) {
