@@ -142,4 +142,16 @@
         <item quantity="many">%d Minutes</item>
         <item quantity="other">%d Minutes</item>
     </plurals>
+    <string name="timer_use_big_start">Utiliser un grand bouton de démarrage</string>
+    <string name="skip">Passer</string>
+    <string name="finished_named_timer">Minuteur %1$s terminé</string>
+    <string name="running_stopwatch">Le chronomètre est en marche</string>
+    <string name="paused_stopwatch">Le chronomètre est en pause</string>
+    <string name="red">Rouge</string>
+    <string name="green">Vert</string>
+    <string name="blue">Bleu</string>
+    <string name="cancel">Annuler</string>
+    <string name="general">Général</string>
+    <string name="clock_you_version">Version de Clock You</string>
+    <string name="version_value">%1$s (%2$s)</string>
 </resources>
