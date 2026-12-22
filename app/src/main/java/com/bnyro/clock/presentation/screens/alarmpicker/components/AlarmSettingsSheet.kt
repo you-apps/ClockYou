@@ -52,6 +52,7 @@ import com.bnyro.clock.presentation.components.DialogButton
 import com.bnyro.clock.presentation.components.DialogButtonStyle
 import com.bnyro.clock.presentation.components.LabelColorPreference
 import com.bnyro.clock.presentation.components.ScrollPickerDialog
+import com.bnyro.clock.presentation.components.SwitchItem
 import com.bnyro.clock.presentation.components.SwitchWithDivider
 import com.bnyro.clock.presentation.features.RingtonePickerDialog
 import com.bnyro.clock.presentation.features.VibrationPatternPickerDialog
@@ -116,6 +117,7 @@ fun AlarmPicker(
     var snoozeMinutes by remember { mutableIntStateOf(currentAlarm.snoozeMinutes) }
     var snoozeEnabled by remember { mutableStateOf(currentAlarm.snoozeEnabled) }
     var soundEnabled by remember { mutableStateOf(currentAlarm.soundEnabled) }
+    var autoSnoozeEnabled by remember { mutableStateOf(currentAlarm.autoSnoozeEnabled) }
 
     val initialTime = remember { TimeHelper.millisToTime(currentAlarm.time) }
     var hours by remember { mutableIntStateOf(initialTime.hours) }
@@ -274,8 +276,21 @@ fun AlarmPicker(
                         snoozeEnabled = it
                     }
                 )
-            }
-        }
+                if (snoozeEnabled) {
+                    SwitchWithDivider(
+                        title = stringResource(R.string.auto_snooze),
+                        description = pluralStringResource(
+                            id = R.plurals.auto_snooze_limit,
+                            count = Alarm.MAX_AUTO_SNOOZES,
+                            Alarm.MAX_AUTO_SNOOZES
+                        ),
+                        isChecked = autoSnoozeEnabled,
+                        icon = Icons.Rounded.Snooze,
+                        onClick = { autoSnoozeEnabled = !autoSnoozeEnabled },
+                        onChecked = { autoSnoozeEnabled = it }
+                    )
+                }
+        }}
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -312,6 +327,7 @@ fun AlarmPicker(
                         snoozeEnabled = snoozeEnabled,
                         snoozeMinutes = snoozeMinutes,
                         soundEnabled = soundEnabled,
+                        autoSnoozeEnabled = autoSnoozeEnabled,
                         vibrationPattern = vibrationPattern,
                         vibrationPatternName = vibrationPatternName,
                         startDate = startDate,

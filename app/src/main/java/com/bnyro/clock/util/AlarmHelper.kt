@@ -377,7 +377,13 @@ object AlarmHelper {
     }
 
     @RequiresApi(Build.VERSION_CODES.M)
-    fun snooze(context: Context, oldAlarm: Alarm, ringTime: Long, snoozeMinutes: Int): Long {
+    fun snooze(
+        context: Context,
+        oldAlarm: Alarm,
+        ringTime: Long,
+        snoozeMinutes: Int,
+        autoSnoozeCount: Int = 0
+    ): Long {
         val now = System.currentTimeMillis()
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = ringTime
@@ -390,10 +396,10 @@ object AlarmHelper {
             calendar.set(Calendar.SECOND, 0)
             calendar.set(Calendar.MILLISECOND, 0)
         }
-        val alarm = oldAlarm.copy(snoozedUntil = calendar.timeInMillis)
-        runBlocking {
-            (context.applicationContext as App).container.alarmRepository.updateAlarm(alarm)
-        }
+        val alarm = oldAlarm.copy(
+            snoozedUntil = calendar.timeInMillis,
+            autoSnoozeCount = autoSnoozeCount
+        )
         enqueue(context, alarm)
         return calendar.timeInMillis
     }

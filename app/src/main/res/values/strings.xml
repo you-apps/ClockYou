@@ -393,4 +393,9 @@
     <string name="duration">Duration</string>
     <string name="alarm_time_label">%1$s alarm</string>
     <string name="language">language</string>
+    <string name="auto_snooze">Snooze if missed</string>
+    <plurals name="auto_snooze_limit">
+        <item quantity="one">Up to %d time</item>
+        <item quantity="other">Up to %d times</item>
+    </plurals>
 </resources>

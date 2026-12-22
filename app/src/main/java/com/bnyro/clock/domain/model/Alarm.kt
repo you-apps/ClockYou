@@ -49,6 +49,8 @@ data class Alarm(
     @ColumnInfo(defaultValue = "NULL") var endDate: Long? = null,
     @ColumnInfo(defaultValue = "NULL") var endOccurrences: Int? = null,
     @ColumnInfo(defaultValue = "0") var advanced: Boolean = false,
+    @ColumnInfo(defaultValue = "0") var autoSnoozeEnabled: Boolean = false,
+    @ColumnInfo(defaultValue = "0") var autoSnoozeCount: Int = 0,
 ) {
     @Ignore
     @kotlinx.serialization.Transient
@@ -61,6 +63,16 @@ data class Alarm(
     @Ignore
     @kotlinx.serialization.Transient
     val isRepeatEveryday: Boolean = days.size == 7
+
+
+
+
+    val shouldAutoSnooze: Boolean
+        get() = snoozeEnabled && autoSnoozeEnabled && autoSnoozeCount < MAX_AUTO_SNOOZES
+
+    companion object {
+        const val MAX_AUTO_SNOOZES = 3
+    }
 
     @Ignore
     @kotlinx.serialization.Transient

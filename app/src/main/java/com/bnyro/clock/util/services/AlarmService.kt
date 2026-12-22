@@ -132,50 +132,67 @@ class AlarmService : Service() {
             ALARM_TIMEOUT_MINUTES
         )
         timeoutHandler.postDelayed({
-            if (Permission.NotificationPermission.hasPermission(this@AlarmService)) {
-                val contentIntent = PendingIntent.getActivity(
-                    this@AlarmService,
-                    alarm.id.toInt(),
-                    Intent(this@AlarmService, MainActivity::class.java)
-                        .setAction(android.provider.AlarmClock.ACTION_SHOW_ALARMS),
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            // the alarm may have been edited or deleted while it was ringing
+            val latestAlarm = runBlocking { alarmRepository.getAlarmById(alarm.id) }
+            if (latestAlarm?.shouldAutoSnooze == true) {
+                AlarmHelper.snooze(
+                    this,
+                    latestAlarm,
+                    // count from now, not from when the alarm started ringing
+                    System.currentTimeMillis(),
+                    latestAlarm.snoozeMinutes,
+                    latestAlarm.autoSnoozeCount + 1
                 )
-                NotificationManagerCompat.from(this@AlarmService).notify(
-                    alarm.id.toInt() + MISSED_ALARM_ID_OFFSET,
-                    NotificationCompat.Builder(
-                        this@AlarmService,
-                        NotificationHelper.MISSED_ALARM_CHANNEL
-                    )
-                        .setSmallIcon(R.drawable.ic_notification)
-                        .setSilent(true)
-                        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                        .setContentTitle(
-                            alarm.label?.takeIf { it.isNotBlank() }?.let {
-                                getString(
-                                    R.string.named_alarm_missed,
-                                    it,
-                                    TimeHelper.millisToFormatted(this@AlarmService, alarm.time)
-                                )
-                            } ?: getString(
-                                R.string.alarm_missed,
-                                TimeHelper.millisToFormatted(this@AlarmService, alarm.time)
-                            )
-                        )
-                        .setContentText(
-                            resources.getQuantityString(
-                                R.plurals.alarm_rang_for_minutes,
-                                alarmTimeoutMinutes,
-                                alarmTimeoutMinutes
-                            )
-                        )
-                        .setContentIntent(contentIntent)
-                        .setAutoCancel(true)
-                        .build()
-                )
+            } else {
+                showMissedNotification(alarm, alarmTimeoutMinutes)
             }
             stopSelf()
         }, alarmTimeoutMinutes * 60 * 1000L)
         return START_STICKY
+    }
+
+    private fun showMissedNotification(alarm: Alarm, alarmTimeoutMinutes: Int) {
+        if (Permission.NotificationPermission.hasPermission(this)) {
+            val contentIntent = PendingIntent.getActivity(
+                this,
+                alarm.id.toInt(),
+                Intent(this, MainActivity::class.java)
+                    .setAction(android.provider.AlarmClock.ACTION_SHOW_ALARMS),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            NotificationManagerCompat.from(this).notify(
+                alarm.id.toInt() + MISSED_ALARM_ID_OFFSET,
+                NotificationCompat.Builder(
+                    this,
+                    NotificationHelper.MISSED_ALARM_CHANNEL
+                )
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setSilent(true)
+                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setContentTitle(
+                        alarm.label?.takeIf { it.isNotBlank() }?.let {
+                            getString(
+                                R.string.named_alarm_missed,
+                                it,
+                                TimeHelper.millisToFormatted(this, alarm.time)
+                            )
+                        } ?: getString(
+                            R.string.alarm_missed,
+                            TimeHelper.millisToFormatted(this, alarm.time)
+                        )
+                    )
+                    .setContentText(
+                        resources.getQuantityString(
+                            R.plurals.alarm_rang_for_minutes,
+                            alarmTimeoutMinutes,
+                            alarmTimeoutMinutes
+                        )
+                    )
+                    .setContentIntent(contentIntent)
+                    .setAutoCancel(true)
+                    .build()
+            )
+        }
     }
 
     private fun play(alarm: Alarm) {
