@@ -12,6 +12,7 @@ import androidx.core.content.edit
 import androidx.core.graphics.drawable.toBitmap
 import com.bnyro.clock.R
 import com.bnyro.clock.domain.model.AnalogClockWidgetOptions
+import com.bnyro.clock.domain.model.AnalogClockFace
 import com.bnyro.clock.ui.MainActivity
 
 fun Context.saveAnalogClockWidgetSettings(
@@ -29,22 +30,29 @@ fun Context.saveAnalogClockWidgetSettings(
 fun Context.loadAnalogClockWidgetSettings(
     appWidgetId: Int
 ): AnalogClockWidgetOptions = with(widgetPreferences) {
-    val hourHand = getInt(
-        PREF_CLOCK_HOUR_HAND + appWidgetId, 0
-    )
 
-    val minuteHand = getInt(
-        PREF_CLOCK_MINUTE_HAND + appWidgetId, 0
-    )
-    val secondHand = getInt(
-        PREF_CLOCK_SECOND_HAND + appWidgetId, 0
-    )
-    val dial = getInt(
-        PREF_CLOCK_DIAL + appWidgetId, 0
-    )
     val clockFaceName = getString(
         PREF_CLOCK_FACE_NAME + appWidgetId, "Default"
     ) ?: "Default"
+
+    val face = AnalogClockFace.all.firstOrNull { it.name == clockFaceName } ?: AnalogClockFace.Default
+
+    val dialD = if (face.dial !=0) face.dial else AnalogClockFace.Default.dial
+    val hourHandD = if (face.hourHand !=0) face.hourHand else AnalogClockFace.Default.hourHand
+    val minuiteHandD = if (face.minuteHand !=0) face.minuteHand else AnalogClockFace.Default.minuteHand
+    val secondHandD = face.secondHand
+
+    val minuteHand = getInt(PREF_CLOCK_MINUTE_HAND +appWidgetId, minuiteHandD).let {if (it != 0) it else minuiteHandD}
+    val secondHand = getInt(
+        PREF_CLOCK_SECOND_HAND + appWidgetId, secondHandD
+    )
+    val hourHand = getInt(
+        PREF_CLOCK_HOUR_HAND + appWidgetId, hourHandD
+    ).let {if (it !=0) it else hourHandD}
+    val dial = getInt(
+        PREF_CLOCK_DIAL + appWidgetId, dialD
+    ).let { if (it !=0) it else dialD}
+
 
     return AnalogClockWidgetOptions(
         hourHand = hourHand,
