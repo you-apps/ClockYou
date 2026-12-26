@@ -151,6 +151,7 @@
     <string name="ends_on">On</string>
     <string name="ends_after">After</string>
     <string name="select_snooze_time">Select snooze length</string>
+    <string name="auto_snooze">Snooze if missed</string>
     <string name="alarm_name">Alarm name</string>
     <string name="one_time">One time</string>
     <string name="every_day">Every day</string>
@@ -203,6 +204,10 @@
     <plurals name="add_seconds">
         <item quantity="one">Add %d sec</item>
         <item quantity="other">Add %d secs</item>
+    </plurals>
+    <plurals name="auto_snooze_limit">
+        <item quantity="one">Up to %d time</item>
+        <item quantity="other">Up to %d times</item>
     </plurals>
     <plurals name="alarm_rang_for_minutes">
         <item quantity="one">It rang for %d minute</item>
@@ -384,6 +389,8 @@
     <string name="backup_imported">Backup imported</string>
     <string name="backup_import_failed">Could not import backup</string>
     <string name="snoozed_alarm">Snoozed alarm</string>
+    <string name="snoozed">Snoozed</string>
+    <string name="snoozed_alarm_set_for">Snoozed · set for %1$s</string>
     <string name="snoozed_named_alarm">Snoozed %1$s alarm</string>
     <string name="alarm_snoozed_for">In %1$s (snoozed)</string>
     <string name="select_all">Select all</string>
@@ -393,9 +400,4 @@
     <string name="duration">Duration</string>
     <string name="alarm_time_label">%1$s alarm</string>
     <string name="language">language</string>
-    <string name="auto_snooze">Snooze if missed</string>
-    <plurals name="auto_snooze_limit">
-        <item quantity="one">Up to %d time</item>
-        <item quantity="other">Up to %d times</item>
-    </plurals>
 </resources>

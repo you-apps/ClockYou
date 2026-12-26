@@ -153,8 +153,8 @@ object AlarmHelper {
     private fun getPendingIntent(context: Context, alarm: Alarm, triggerTime: Long? = null): PendingIntent {
         val intent = Intent(context.applicationContext,
             AlarmReceiver::class.java).putExtra(EXTRA_ID, alarm.id).apply {
-                triggerTime?.let { putExtra(EXTRA_TRIGGER_TIME, it) }
-            }
+            triggerTime?.let { putExtra(EXTRA_TRIGGER_TIME, it) }
+        }
         return PendingIntent.getBroadcast(context.applicationContext, alarm.id.toInt(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
@@ -400,6 +400,9 @@ object AlarmHelper {
             snoozedUntil = calendar.timeInMillis,
             autoSnoozeCount = autoSnoozeCount
         )
+        runBlocking {
+            (context.applicationContext as App).container.alarmRepository.updateAlarm(alarm)
+        }
         enqueue(context, alarm)
         return calendar.timeInMillis
     }

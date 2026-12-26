@@ -19,6 +19,8 @@ class AlarmActivity : RingingActivity() {
     private var alarm by mutableStateOf(Alarm(0, 0))
     private var ringingSince by mutableLongStateOf(System.currentTimeMillis())
 
+    private var isSnoozed by mutableStateOf(false)
+
     override val closeAction = ALARM_ALERT_CLOSE_ACTION
 
     override val volumeButtonActionKey = Preferences.volumeButtonActionKey
@@ -34,7 +36,8 @@ class AlarmActivity : RingingActivity() {
                 label = alarm.label,
                 snoozeEnabled = alarm.snoozeEnabled,
                 snoozeTime = alarm.snoozeMinutes,
-                ringingSince = ringingSince
+                ringingSince = ringingSince,
+                snoozedAlarmTime = alarm.time.takeIf { isSnoozed }
             )
         }
 
@@ -76,6 +79,7 @@ class AlarmActivity : RingingActivity() {
 
     private fun handleIntent(intent: Intent) {
         ringingSince = intent.getLongExtra(AlarmHelper.EXTRA_TRIGGER_TIME, System.currentTimeMillis())
+        isSnoozed = intent.getBooleanExtra(AlarmService.EXTRA_SNOOZED, false)
         val id = intent.getLongExtra(AlarmHelper.EXTRA_ID, -1).takeIf { it != -1L } ?: return
         val alarmRepository = (application as App).container.alarmRepository
         this.alarm = runBlocking {
