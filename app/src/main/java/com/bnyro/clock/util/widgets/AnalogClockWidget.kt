@@ -13,6 +13,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.bnyro.clock.R
 import com.bnyro.clock.domain.model.AnalogClockWidgetOptions
 import com.bnyro.clock.ui.MainActivity
+import com.google.android.material.color.DynamicColors
 
 fun Context.saveAnalogClockWidgetSettings(
     appWidgetId: Int, options: AnalogClockWidgetOptions
@@ -23,6 +24,7 @@ fun Context.saveAnalogClockWidgetSettings(
         putInt(PREF_CLOCK_SECOND_HAND + appWidgetId, options.secondHand)
         putInt(PREF_CLOCK_DIAL + appWidgetId, options.dial)
         putString(PREF_CLOCK_FACE_NAME + appWidgetId, options.clockFaceName)
+        putBoolean(PREF_CLOCK_SYSTEM_COLORS + appWidgetId, options.useSystemColors)
     }
 }
 
@@ -51,7 +53,8 @@ fun Context.loadAnalogClockWidgetSettings(
         minuteHand = minuteHand,
         secondHand = secondHand,
         dial = dial,
-        clockFaceName = clockFaceName
+        clockFaceName = clockFaceName,
+        useSystemColors = getBoolean(PREF_CLOCK_SYSTEM_COLORS + appWidgetId, false)
     )
 }
 
@@ -62,6 +65,7 @@ fun Context.deleteAnalogClockWidgetPref(appWidgetId: Int) =
         remove(PREF_CLOCK_SECOND_HAND + appWidgetId)
         remove(PREF_CLOCK_DIAL + appWidgetId)
         remove(PREF_CLOCK_FACE_NAME + appWidgetId)
+        remove(PREF_CLOCK_SYSTEM_COLORS + appWidgetId)
     }
 
 fun Context.updateAnalogClockWidget(
@@ -90,26 +94,31 @@ fun RemoteViews.applyAnalogClockWidgetOptions(
     )
     setOnClickPendingIntent(R.id.analog_clock_container, pendingIntent)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val themedContext = if (options.useSystemColors) {
+            DynamicColors.wrapContextIfAvailable(context)
+        } else {
+            context
+        }
         if (options.dial != 0) {
-            ContextCompat.getDrawable(context, options.dial)?.toBitmap()?.let {
+            ContextCompat.getDrawable(themedContext, options.dial)?.toBitmap()?.let {
                 setIcon(R.id.analog_clock, "setDial", Icon.createWithBitmap(it))
             }
         }
 
         if (options.hourHand != 0) {
-            ContextCompat.getDrawable(context, options.hourHand)?.toBitmap()?.let {
+            ContextCompat.getDrawable(themedContext, options.hourHand)?.toBitmap()?.let {
                 setIcon(R.id.analog_clock, "setHourHand", Icon.createWithBitmap(it))
             }
         }
 
         if (options.minuteHand != 0) {
-            ContextCompat.getDrawable(context, options.minuteHand)?.toBitmap()?.let {
+            ContextCompat.getDrawable(themedContext, options.minuteHand)?.toBitmap()?.let {
                 setIcon(R.id.analog_clock, "setMinuteHand", Icon.createWithBitmap(it))
             }
         }
 
         if (options.secondHand != 0) {
-            ContextCompat.getDrawable(context, options.secondHand)?.toBitmap()?.let {
+            ContextCompat.getDrawable(themedContext, options.secondHand)?.toBitmap()?.let {
                 setIcon(R.id.analog_clock, "setSecondHand", Icon.createWithBitmap(it))
             }
         }

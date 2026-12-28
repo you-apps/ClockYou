@@ -34,6 +34,7 @@ internal const val PREF_CLOCK_MINUTE_HAND = "analogClockMinute:"
 internal const val PREF_CLOCK_SECOND_HAND = "analogClockSecond:"
 internal const val PREF_CLOCK_DIAL = "analogClockDial:"
 internal const val PREF_CLOCK_FACE_NAME = "analogClockFaceName:"
+internal const val PREF_CLOCK_SYSTEM_COLORS = "analogClockSystemColors:"
 
 fun Context.hasClockWidgetSettings(appWidgetId: Int): Boolean {
     return widgetPreferences.contains(PREF_DATE_TEXT_SIZE + appWidgetId) ||

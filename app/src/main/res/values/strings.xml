@@ -338,6 +338,7 @@
     <string name="shadow_strong">Strong</string>
     <string name="shadow_strong_description">High contrast</string>
     <string name="vertical_clock_widget">Vertical Clock Widget</string>
+    <string name="use_system_colors">Use system colors</string>
     <string name="analog_clock_widget">Analog Clock Widget</string>
     <string name="default_analog_widget">Default</string>
     <string name="system_analog_widget">System Default</string>

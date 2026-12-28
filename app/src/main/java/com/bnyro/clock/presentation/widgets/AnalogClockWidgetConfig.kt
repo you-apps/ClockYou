@@ -41,6 +41,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -56,13 +57,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.bnyro.clock.R
 import com.bnyro.clock.domain.model.AnalogClockFace
 import com.bnyro.clock.domain.model.AnalogClockWidgetOptions
+import com.bnyro.clock.presentation.components.SwitchItem
 import com.bnyro.clock.presentation.screens.settings.model.SettingsModel
 import com.bnyro.clock.ui.theme.ClockYouTheme
 import com.bnyro.clock.util.ThemeUtil
-import com.bnyro.clock.util.widgets.hasAnalogClockWidgetSettings
 import com.bnyro.clock.util.widgets.loadAnalogClockWidgetSettings
 import com.bnyro.clock.util.widgets.saveAnalogClockWidgetSettings
 import com.bnyro.clock.util.widgets.updateAnalogClockWidget
+import com.google.android.material.color.DynamicColors
 import android.graphics.drawable.Icon as AndroidIcon
 
 @Composable
@@ -157,6 +159,7 @@ fun AnalogClockWidgetSettings(
             }
             mutableStateOf(face)
         }
+        var useSystemColors by remember { mutableStateOf(options.useSystemColors) }
         Column(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -173,6 +176,7 @@ fun AnalogClockWidgetSettings(
                     items(AnalogClockFace.all) { face ->
                         AnalogClockPreview(
                             face = face,
+                            useSystemColors = useSystemColors,
                             selected = face == clockFace,
                             onClick = {
                                 clockFace = face
@@ -180,6 +184,15 @@ fun AnalogClockWidgetSettings(
                     }
                 }
             }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            clockFace != AnalogClockFace.System && clockFace != AnalogClockFace.AnalogClock
+        ) {
+            SwitchItem(
+                title = stringResource(R.string.use_system_colors),
+                isChecked = useSystemColors,
+                onClick = { useSystemColors = it }
+            )
         }
         Row(
             modifier = Modifier
@@ -199,6 +212,7 @@ fun AnalogClockWidgetSettings(
                     hourHand = clockFace.hourHand
                     minuteHand = clockFace.minuteHand
                     secondHand = clockFace.secondHand
+                    this.useSystemColors = useSystemColors
                 }
                 onComplete.invoke(options)
             }) {
@@ -211,7 +225,12 @@ fun AnalogClockWidgetSettings(
 @OptIn(ExperimentalTextApi::class)
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun AnalogClockPreview(face: AnalogClockFace, selected: Boolean, onClick: () -> Unit) {
+fun AnalogClockPreview(
+    face: AnalogClockFace,
+    useSystemColors: Boolean,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(32.dp),
@@ -229,38 +248,45 @@ fun AnalogClockPreview(face: AnalogClockFace, selected: Boolean, onClick: () -> 
                     .background(MaterialTheme.colorScheme.surfaceContainerLowest),
                 contentAlignment = Alignment.Center
             ) {
-                AndroidView(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(32.dp),
-                    factory = { context ->
-                        AnalogClock(context).apply {
-                            if (face.dial != 0) setDial(
-                                AndroidIcon.createWithResource(
-                                    context,
-                                    face.dial
+                key(useSystemColors) {
+                    AndroidView(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(32.dp),
+                        factory = { context ->
+                            val themedContext = if (useSystemColors) {
+                                DynamicColors.wrapContextIfAvailable(context)
+                            } else {
+                                context
+                            }
+                            AnalogClock(themedContext).apply {
+                                if (face.dial != 0) setDial(
+                                    AndroidIcon.createWithResource(
+                                        themedContext,
+                                        face.dial
+                                    )
                                 )
-                            )
-                            if (face.hourHand != 0) setHourHand(
-                                AndroidIcon.createWithResource(
-                                    context,
-                                    face.hourHand
+                                if (face.hourHand != 0) setHourHand(
+                                    AndroidIcon.createWithResource(
+                                        themedContext,
+                                        face.hourHand
+                                    )
                                 )
-                            )
-                            if (face.minuteHand != 0) setMinuteHand(
-                                AndroidIcon.createWithResource(
-                                    context,
-                                    face.minuteHand
+                                if (face.minuteHand != 0) setMinuteHand(
+                                    AndroidIcon.createWithResource(
+                                        themedContext,
+                                        face.minuteHand
+                                    )
                                 )
-                            )
-                            if (face.secondHand != 0) setSecondHand(
-                                AndroidIcon.createWithResource(
-                                    context,
-                                    face.secondHand
+                                if (face.secondHand != 0) setSecondHand(
+                                    AndroidIcon.createWithResource(
+                                        themedContext,
+                                        face.secondHand
+                                    )
                                 )
-                            )
-                        }
-                    })
+                            }
+                        })
+                }
             }
             Text(face.displayedName(), style = MaterialTheme.typography.headlineSmall)
             if (face.author != null) {

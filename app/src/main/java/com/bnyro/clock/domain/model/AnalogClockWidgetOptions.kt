@@ -7,5 +7,6 @@ data class AnalogClockWidgetOptions(
     @DrawableRes var hourHand: Int,
     @DrawableRes var minuteHand: Int,
     @DrawableRes var secondHand: Int,
-    @DrawableRes var dial: Int
+    @DrawableRes var dial: Int,
+    var useSystemColors: Boolean = false
 )
