@@ -391,6 +391,7 @@
     <string name="backup_import_failed">Could not import backup</string>
     <string name="snoozed_alarm">Snoozed alarm</string>
     <string name="snoozed">Snoozed</string>
+    <string name="old_alarm_screen">Old dismiss screen</string>
     <string name="snoozed_alarm_set_for">Snoozed · set for %1$s</string>
     <string name="snoozed_named_alarm">Snoozed %1$s alarm</string>
     <string name="alarm_snoozed_for">In %1$s (snoozed)</string>

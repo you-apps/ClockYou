@@ -39,6 +39,7 @@ object Preferences {
     const val startTabKey = "startTab"
     const val weekStartKey = "weekStart"
     const val volumeButtonActionKey = "volumeButtonAction"
+    const val OldAlarmScreenKey = "OldAlarmScreen"
 
 
     const val defaultAlarmSoundUriKey = "default_alarm_sound_uri"

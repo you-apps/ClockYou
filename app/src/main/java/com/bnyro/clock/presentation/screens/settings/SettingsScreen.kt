@@ -319,6 +319,12 @@ fun SettingsScreen(
 
             SettingsCategory(stringResource(R.string.alarm))
 
+            SwitchPref(
+                prefKey = Preferences.OldAlarmScreenKey,
+                title = stringResource(R.string.old_alarm_screen),
+                defaultValue = false
+            )
+
             ButtonGroupPref(
                 title = stringResource(R.string.alarm_picker_style),
                 options = PickerStyle.entries.map {
