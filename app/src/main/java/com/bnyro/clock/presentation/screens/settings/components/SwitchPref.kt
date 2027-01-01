@@ -1,10 +1,10 @@
 package com.bnyro.clock.presentation.screens.settings.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import com.bnyro.clock.util.Preferences
 
 @Composable
@@ -33,13 +34,17 @@ fun SwitchPref(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
+            .toggleable(
+                value = checked,
                 interactionSource = interactionSource,
-                indication = null
-            ) {
-                checked = !checked
-                Preferences.edit { putBoolean(prefKey, checked) }
-            },
+                indication = null,
+                role = Role.Switch,
+                onValueChange = {
+                    checked = it
+                    Preferences.edit { putBoolean(prefKey, it) }
+                    onCheckedChange.invoke(it)
+                }
+            ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -50,11 +55,7 @@ fun SwitchPref(
         )
         Switch(
             checked = checked,
-            onCheckedChange = {
-                checked = it
-                Preferences.edit { putBoolean(prefKey, it) }
-                onCheckedChange.invoke(it)
-            }
+            onCheckedChange = null
         )
     }
 }
